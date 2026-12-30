@@ -1,4 +1,4 @@
-;;; init-git.el --- Git 逐块审查（Magit）、实时变更条（Diff-hl）与终端（Vterm） -*- lexical-binding: t; -*-
+;;; init-git.el --- Git 逐块审查（Magit）、双模 Diff-hl 与终端（Vterm） -*- lexical-binding: t; -*-
 
 ;; 1. Magit：Vibe Coding 后逐块（Hunk）审查、暂存与回滚的核心护栏
 (use-package magit
@@ -7,14 +7,24 @@
   (setq magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1
         magit-save-repository-buffers 'dontask))
 
-;; 2. Diff-hl：在行号侧边实时标注 Git 增删改，并与 Magit 刷新联动
+;; 2. Diff-hl：双模兼容（GUI 用 Fringe 竖条，终端自动切 Margin，随客户端切换动态调整）
 (use-package diff-hl
   :init
   (global-diff-hl-mode 1)
   :config
   (diff-hl-flydiff-mode 1)
-  (unless (display-graphic-p)
-    (diff-hl-margin-mode 1))
+
+  (defun my/sync-diff-hl-margin (&optional frame)
+    "根据当前 Frame 类型自动开关 `diff-hl-margin-mode'。"
+    (with-selected-frame (or frame (selected-frame))
+      (if (display-graphic-p)
+          (when diff-hl-margin-mode (diff-hl-margin-mode -1))
+        (unless diff-hl-margin-mode (diff-hl-margin-mode 1)))))
+
+  (if (daemonp)
+      (add-hook 'server-after-make-frame-hook #'my/sync-diff-hl-margin)
+    (my/sync-diff-hl-margin))
+
   (add-hook 'magit-pre-refresh-hook #'diff-hl-magit-pre-refresh)
   (add-hook 'magit-post-refresh-hook #'diff-hl-magit-post-refresh))
 
