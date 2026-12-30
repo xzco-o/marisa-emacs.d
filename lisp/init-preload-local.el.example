@@ -1,0 +1,21 @@
+;;; init-preload-local.el --- 本机前置配置示例（复制为 init-preload-local.el 后生效） -*- lexical-binding: t; -*-
+
+;; 1. 自动继承终端环境变量 http_proxy（例如 Clash/Mihomo 127.0.0.1:7890）
+(when-let* ((proxy (or (getenv "https_proxy") (getenv "http_proxy")))
+            (host-port (replace-regexp-in-string "^https?://\\|/$" "" proxy)))
+  (setq url-proxy-services `(("http" . ,host-port)
+                             ("https" . ,host-port)
+                             ("no_proxy" . "^\\(localhost\\|127\\.0\\.0\\.1\\)"))))
+
+;; 2. 如需改用官方源或其他镜像，可在此提前覆盖 package-archives
+;; (setq package-archives
+;;       '(("gnu"    . "https://elpa.gnu.org/packages/")
+;;         ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+;;         ("melpa"  . "https://melpa.org/packages/")))
+
+;; 3. 本机字体设置（仅在图形界面下生效）
+;; (when (display-graphic-p)
+;;   (set-face-attribute 'default nil :family "JetBrains Mono" :height 115))
+
+(provide 'init-preload-local)
+;;; init-preload-local.el ends here

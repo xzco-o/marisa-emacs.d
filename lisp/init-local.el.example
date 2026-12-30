@@ -1,0 +1,12 @@
+;;; init-local.el --- 本机后置覆盖示例（复制为 init-local.el 后生效） -*- lexical-binding: t; -*-
+
+;; 示例 1：覆写个人笔记根目录
+;; (setq org-directory "~/Documents/notes"
+;;       org-agenda-files '("~/Documents/notes/study-plan.org"))
+
+;; 示例 2：为 gptel 指定默认模型后端（密钥建议始终放环境变量，不要硬编码）
+;; (with-eval-after-load 'gptel
+;;   (setq gptel-model 'gemini-2.5-flash))
+
+(provide 'init-local)
+;;; init-local.el ends here

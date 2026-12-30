@@ -1,0 +1,45 @@
+# ==================== 1. 包管理、编译与运行时缓存 ====================
+elpa/
+var/
+etc/
+eln-cache/
+tree-sitter/
+auto-save-list/
+transient/
+url/
+tramp
+bookmarks
+places
+history
+recentf
+recentf.eld
+projects
+savehist
+ido.last
+
+# ==================== 2. 三层本地隔离（防代理/字体/密钥泄漏） ====================
+custom.el
+lisp/init-preload-local.el
+lisp/init-local.el
+
+# ==================== 3. 编译产物、备份与锁文件 ====================
+*.elc
+*.eln
+*~
+\#*\#
+.#*
+*.bak
+*.swp
+
+# ==================== 4. 脚本与系统杂项 ====================
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# ==================== 5. 补充遗漏的运行状态与归档 ====================
+.mc-lists.el
+amx-items
+places.eld
+eshell/
+*.zip
