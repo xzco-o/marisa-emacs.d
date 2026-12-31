@@ -55,5 +55,14 @@
   ;; 识别非 Git 目录或子项目根标志
   (setq project-vc-extra-root-markers '(".envrc" "pyproject.toml" "package.json")))
 
+;; 原生行号显示（仅在编程与配置模式下开启，避免污染 Dashboard/Vterm/Magit）
+(use-package display-line-numbers
+  :ensure nil
+  ;; :hook ((prog-mode conf-mode yaml-ts-mode) . display-line-numbers-mode)
+  :hook ((prog-mode conf-mode yaml-ts-mode text-mode) . display-line-numbers-mode)
+  :config
+  (setq display-line-numbers-type t          ; 绝对行号（如需相对行号改为 'relative）
+        display-line-numbers-width-start t)) ; 按文件总行数预留宽度，滚动不抖动
+
 (provide 'init-base)
 ;;; init-base.el ends here
